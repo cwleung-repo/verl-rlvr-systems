@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verl-rlvr-systems"
+version = "0.1.0"
+description = "Verifiable-Reward RL (SFT -> GRPO -> DAPO) and 5-stage Ray + verl + vLLM systems profiling on EvalPlus (n=542) and MATH-500 OOD guard."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.5.1",
+    "transformers>=4.49.0",
+    "datasets>=3.2.0",
+    "ray>=2.40.0",
+    "vllm>=0.8.2",
+    "verl>=0.4.0",
+    "evalplus>=0.3.1",
+    "pyyaml>=6.0.2",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

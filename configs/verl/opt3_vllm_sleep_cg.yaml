@@ -1,0 +1,27 @@
+# Opt-3: Opt-2 + vLLM Sleep Mode + CUDA Graphs (enforce_eager=false) + higher gpu_memory_utilization
+stage: opt3_vllm_sleep_cg
+entrypoint: verl.trainer.main_ppo
+sandbox_backend: ray
+length_bucketing: false
+verl_overrides:
+  algorithm.adv_estimator: grpo
+  data.train_batch_size: 32
+  data.max_prompt_length: 1024
+  data.max_response_length: 1024
+  actor_rollout_ref.model.use_remove_padding: true
+  actor_rollout_ref.actor.use_dynamic_bsz: true
+  actor_rollout_ref.actor.ppo_mini_batch_size: 32
+  actor_rollout_ref.actor.ppo_max_token_len_per_gpu: 16384
+  actor_rollout_ref.rollout.log_prob_use_dynamic_bsz: true
+  actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu: 32768
+  actor_rollout_ref.ref.log_prob_use_dynamic_bsz: true
+  actor_rollout_ref.ref.log_prob_max_token_len_per_gpu: 32768
+  actor_rollout_ref.rollout.name: vllm
+  actor_rollout_ref.rollout.n: 8
+  actor_rollout_ref.rollout.enforce_eager: false
+  actor_rollout_ref.rollout.enable_sleep_mode: true
+  actor_rollout_ref.rollout.free_cache_engine: true
+  actor_rollout_ref.rollout.gpu_memory_utilization: 0.65
+  actor_rollout_ref.rollout.max_num_batched_tokens: 16384
+  actor_rollout_ref.rollout.calculate_log_probs: true
+  trainer.total_training_steps: 5

@@ -1,0 +1,18 @@
+# Hardware overlay: Google Colab Pro A100 (40/80 GB VRAM, SM 8.0 Ampere)
+# Role: Clean zero-offload 5-stage Profiling (Opt-0..Opt-4) & optional fast M2/M3 runs
+# Memory strategy: Zero CPU offload so update_actor MFU and sync_sleep reflect true GPU performance.
+profile: a100
+min_vram_gib: 38.0
+min_compute_major: 8
+gpu_peak_bf16_tflops: 312.0
+verl_overrides:
+  trainer.n_gpus_per_node: 1
+  trainer.nnodes: 1
+  actor_rollout_ref.actor.fsdp_config.param_offload: false
+  actor_rollout_ref.actor.fsdp_config.optimizer_offload: false
+  actor_rollout_ref.ref.fsdp_config.param_offload: false
+  actor_rollout_ref.model.enable_gradient_checkpointing: true
+  actor_rollout_ref.rollout.tensor_model_parallel_size: 1
+  actor_rollout_ref.rollout.gpu_memory_utilization: 0.65
+  actor_rollout_ref.rollout.enable_sleep_mode: true
+  actor_rollout_ref.rollout.free_cache_engine: true
