@@ -1,0 +1,17 @@
+# Hardware overlay: Google Colab Pro H100 (80 GB HBM3, SM 9.0 Hopper)
+# Role: Ultra-fast zero-offload 5-stage Profiling (Opt-0..Opt-4) & full M0/M1/M2/M3 runs
+profile: h100
+min_vram_gib: 70.0
+min_compute_major: 8
+gpu_peak_bf16_tflops: 989.0
+verl_overrides:
+  trainer.n_gpus_per_node: 1
+  trainer.nnodes: 1
+  actor_rollout_ref.actor.fsdp_config.param_offload: false
+  actor_rollout_ref.actor.fsdp_config.optimizer_offload: false
+  actor_rollout_ref.ref.fsdp_config.param_offload: false
+  actor_rollout_ref.model.enable_gradient_checkpointing: false
+  actor_rollout_ref.rollout.tensor_model_parallel_size: 1
+  actor_rollout_ref.rollout.gpu_memory_utilization: 0.70
+  actor_rollout_ref.rollout.enable_sleep_mode: true
+  actor_rollout_ref.rollout.free_cache_engine: true

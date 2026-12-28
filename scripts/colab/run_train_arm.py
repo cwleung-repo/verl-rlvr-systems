@@ -18,7 +18,7 @@ from verl_rlvr.profiling.preflight import probe_live_environment
 def main() -> int:
     ap = argparse.ArgumentParser(description="Launch M2 Standard GRPO or M3 DAPO training via verl.")
     ap.add_argument("--arm", choices=["m2_standard_grpo", "m3_dapo"], required=True)
-    ap.add_argument("--hardware", choices=["l4", "a100"], default="l4")
+    ap.add_argument("--hardware", choices=["l4", "g4", "a100", "h100"], default="l4")
     ap.add_argument("--sft-checkpoint", required=True, help="Path to M1 SFT checkpoint")
     ap.add_argument("--train-parquet", required=True)
     ap.add_argument("--val-parquet", required=True)
@@ -27,9 +27,13 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    hw_yaml = REPO_ROOT / "configs" / "hardware" / (
-        "colab_a100_40gb.yaml" if args.hardware == "a100" else "colab_l4_24gb.yaml"
-    )
+    hw_map = {
+        "l4": "colab_l4_24gb.yaml",
+        "g4": "colab_g4_24gb.yaml",
+        "a100": "colab_a100_40gb.yaml",
+        "h100": "colab_h100_80gb.yaml",
+    }
+    hw_yaml = REPO_ROOT / "configs" / "hardware" / hw_map[args.hardware]
     st_yaml = REPO_ROOT / "configs" / "verl" / f"{args.arm}.yaml"
     reward_fn = str(REPO_ROOT / "src" / "verl_rlvr" / "sandbox" / "verl_reward_fn.py")
 

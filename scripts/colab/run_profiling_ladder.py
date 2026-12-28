@@ -28,7 +28,7 @@ OPT_STAGES = (
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Run 5-stage verl profiling ladder (Opt-0..Opt-4).")
-    ap.add_argument("--hardware", choices=["l4", "a100"], default="a100")
+    ap.add_argument("--hardware", choices=["l4", "g4", "a100", "h100"], default="a100")
     ap.add_argument("--model-path", default="Qwen/Qwen2.5-Coder-1.5B")
     ap.add_argument("--train-parquet", default="/content/drive/MyDrive/verl_rlvr_work/data/train_2500.parquet")
     ap.add_argument("--val-parquet", default="/content/drive/MyDrive/verl_rlvr_work/data/evalplus_542.parquet")
@@ -37,9 +37,13 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    hw_yaml = REPO_ROOT / "configs" / "hardware" / (
-        "colab_a100_40gb.yaml" if args.hardware == "a100" else "colab_l4_24gb.yaml"
-    )
+    hw_map = {
+        "l4": "colab_l4_24gb.yaml",
+        "g4": "colab_g4_24gb.yaml",
+        "a100": "colab_a100_40gb.yaml",
+        "h100": "colab_h100_80gb.yaml",
+    }
+    hw_yaml = REPO_ROOT / "configs" / "hardware" / hw_map[args.hardware]
     reward_fn = str(REPO_ROOT / "src" / "verl_rlvr" / "sandbox" / "verl_reward_fn.py")
 
     commands: dict[str, list[str]] = {}

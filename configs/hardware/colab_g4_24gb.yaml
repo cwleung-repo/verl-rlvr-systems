@@ -1,0 +1,16 @@
+# Hardware overlay: Google Colab Pro G4 (SM 8.9/12.0, >=24 GB VRAM)
+profile: g4
+min_vram_gib: 22.0
+min_compute_major: 8
+gpu_peak_bf16_tflops: 180.0
+verl_overrides:
+  trainer.n_gpus_per_node: 1
+  trainer.nnodes: 1
+  actor_rollout_ref.actor.fsdp_config.param_offload: true
+  actor_rollout_ref.actor.fsdp_config.optimizer_offload: true
+  actor_rollout_ref.ref.fsdp_config.param_offload: true
+  actor_rollout_ref.model.enable_gradient_checkpointing: true
+  actor_rollout_ref.rollout.tensor_model_parallel_size: 1
+  actor_rollout_ref.rollout.gpu_memory_utilization: 0.55
+  actor_rollout_ref.rollout.enable_sleep_mode: true
+  actor_rollout_ref.rollout.free_cache_engine: true

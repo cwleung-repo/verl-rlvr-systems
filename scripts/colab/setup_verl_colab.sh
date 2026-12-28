@@ -20,7 +20,7 @@ if not torch.cuda.is_available():
     sys.exit(2)
 props = torch.cuda.get_device_properties(0)
 vram = props.total_memory / (1024 ** 3)
-min_vram = 22.0 if sys.argv[1] == "l4" else 38.0
+min_vram = {"l4": 22.0, "g4": 22.0, "a100": 38.0, "h100": 70.0}.get(sys.argv[1], 22.0)
 print(f"[GPU] {props.name} | sm_{props.major}{props.minor} | {vram:.2f} GiB")
 if props.major < 8:
     print(f"PREFLIGHT_FAIL: sm_{props.major}{props.minor} < sm_80 (T4 forbidden for verl+FA2).", file=sys.stderr)

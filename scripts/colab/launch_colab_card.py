@@ -43,7 +43,7 @@ def verify_colab_account(colab_bin: str, expect_email: str) -> tuple[bool, str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Launch a verl-rlvr-systems job on Google Colab CLI.")
     ap.add_argument("--session", required=True, help="Colab session name (e.g. verl-day1-l4)")
-    ap.add_argument("--gpu", choices=["L4", "A100"], required=True, help="Target GPU (T4 strictly disallowed)")
+    ap.add_argument("--gpu", choices=["L4", "G4", "A100", "H100"], required=True, help="Target GPU (T4 strictly disallowed)")
     ap.add_argument("--expect-email", default=DEFAULT_EXPECT_EMAIL, help="Required Google account email")
     ap.add_argument("--colab-bin", default=DEFAULT_COLAB_BIN, help="Path to colab CLI binary")
     ap.add_argument("--remote-script", required=True, help="Local python runner to execute via `colab exec -f`")

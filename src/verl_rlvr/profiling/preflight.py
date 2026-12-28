@@ -40,10 +40,11 @@ def evaluate_preflight_spec(
 ) -> dict[str, Any]:
     """Pure-function preflight verdict (unit-testable with zero GPU)."""
     prof = profile.lower().strip()
-    if prof not in ("l4", "a100"):
+    min_vram_map = {"l4": 22.0, "g4": 22.0, "a100": 38.0, "h100": 70.0}
+    if prof not in min_vram_map:
         raise ValueError(f"Unsupported hardware profile: {profile!r}")
 
-    min_vram = 22.0 if prof == "l4" else 38.0
+    min_vram = min_vram_map[prof]
     min_disk = 35.0
     errors: list[str] = []
     warnings: list[str] = []

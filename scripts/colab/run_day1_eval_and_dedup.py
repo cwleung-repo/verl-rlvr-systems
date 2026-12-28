@@ -395,7 +395,7 @@ def run_kodcode_dedup(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Day 1-2 full preflight, Ray sandbox, M0 eval, and dedup.")
-    ap.add_argument("--profile", choices=["l4", "a100"], default="l4")
+    ap.add_argument("--profile", choices=["l4", "g4", "a100", "h100"], default="l4")
     ap.add_argument("--primary-model", default="Qwen/Qwen2.5-Coder-1.5B")
     ap.add_argument("--fallback-model", default="Qwen/Qwen2.5-1.5B")
     ap.add_argument("--work-dir", default="/content/verl_day1_out")
