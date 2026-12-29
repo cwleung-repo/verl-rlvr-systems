@@ -76,7 +76,7 @@ def _stage_vllm_cg(args: argparse.Namespace, out_dir: Path) -> None:
         logprobs=1,
     )
     t_gen = time.perf_counter()
-    outputs = llm.generate(prompts, sp)
+    outputs = llm.generate(prompts, sp, use_tqdm=False)
     gen_sec = round(time.perf_counter() - t_gen, 2)
 
     records: list[dict[str, Any]] = []
@@ -155,7 +155,7 @@ def _stage_vllm_eager(args: argparse.Namespace, out_dir: Path) -> None:
         prompt_logprobs=1,
     )
     t_eval = time.perf_counter()
-    outputs = llm.generate(full_inputs, sp)
+    outputs = llm.generate(full_inputs, sp, use_tqdm=False)
     eval_sec = round(time.perf_counter() - t_eval, 2)
 
     eager_lps_all: list[list[float]] = []
@@ -419,7 +419,7 @@ def main() -> int:
 
     if args.stage == "all":
         env = dict(os.environ)
-        env["TQDM_DISABLE"] = "1"
+        env.pop("TQDM_DISABLE", None)
         env["VLLM_LOGGING_LEVEL"] = "WARNING"
         for sub in ("verl_probe", "vllm_cg", "vllm_eager", "torch_summarize"):
             cmd = [
