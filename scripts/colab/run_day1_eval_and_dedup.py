@@ -400,6 +400,7 @@ def main() -> int:
     ap.add_argument("--fallback-model", default="Qwen/Qwen2.5-1.5B")
     ap.add_argument("--work-dir", default="/content/verl_day1_out")
     ap.add_argument("--max-train-scan", type=int, default=12000)
+    ap.add_argument("--allow-no-fa2", action="store_true", help="Allow Day 1 vLLM M0 eval even if flash_attn wheel is not yet pinned")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -414,7 +415,11 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Hardware + package preflight
-    pre = probe_live_environment(profile=args.profile, work_dir=str(out_dir))
+    pre = probe_live_environment(
+        profile=args.profile,
+        work_dir=str(out_dir),
+        require_flash_attn=not args.allow_no_fa2,
+    )
     (out_dir / "preflight.json").write_text(json.dumps(pre, indent=2), encoding="utf-8")
     if pre["status"] != "PREFLIGHT_OK":
         print(json.dumps(pre, indent=2))

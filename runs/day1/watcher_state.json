@@ -1,0 +1,7 @@
+{
+  "status": "WAITING_QUOTA",
+  "attempt": 3,
+  "last_gpu": "L4",
+  "last_error": "[colab] Allocation refused (precondition failed). This can mean too many active sessions, or a temporary usage or capacity limit for the requested runtime. Run `colab stop` to free up a session, wait and retry, or try a different accelerato",
+  "updated_at": "2026-12-29T12:49:46Z"
+}

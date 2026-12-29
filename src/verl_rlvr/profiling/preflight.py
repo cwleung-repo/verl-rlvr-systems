@@ -37,6 +37,7 @@ def evaluate_preflight_spec(
     profile: str = "l4",
     packages: dict[str, str | None] | None = None,
     work_dir: str = "",
+    require_flash_attn: bool = True,
 ) -> dict[str, Any]:
     """Pure-function preflight verdict (unit-testable with zero GPU)."""
     prof = profile.lower().strip()
@@ -67,10 +68,13 @@ def evaluate_preflight_spec(
         )
 
     if packages is not None:
-        for req in ("torch", "ray", "verl", "vllm", "flash_attn"):
+        required_pkgs = ("torch", "ray", "verl", "vllm", "flash_attn") if require_flash_attn else ("torch", "ray", "vllm")
+        for req in required_pkgs:
             ver = packages.get(req)
             if not ver:
                 errors.append(f"Missing required package: `{req}`.")
+        if not require_flash_attn and not packages.get("flash_attn"):
+            warnings.append("`flash_attn` not installed yet (OK for Day 1 vLLM M0 eval; required for Day 5-7 verl use_remove_padding=True).")
         vllm_ver = packages.get("vllm")
         if vllm_ver and _parse_version_tuple(vllm_ver) < (0, 8, 2):
             errors.append(
@@ -96,7 +100,12 @@ def evaluate_preflight_spec(
     }
 
 
-def probe_live_environment(profile: str = "l4", work_dir: str = "/content/work") -> dict[str, Any]:
+def probe_live_environment(
+    profile: str = "l4",
+    work_dir: str = "/content/work",
+    *,
+    require_flash_attn: bool = True,
+) -> dict[str, Any]:
     """Probe the live Colab GPU VM without downloading any model weights."""
     gpu_name = "NONE"
     major, minor = 0, 0
@@ -129,6 +138,7 @@ def probe_live_environment(profile: str = "l4", work_dir: str = "/content/work")
         profile=profile,
         packages=pkgs,
         work_dir=work_dir,
+        require_flash_attn=require_flash_attn,
     )
 
 
