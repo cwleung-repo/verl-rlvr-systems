@@ -1,0 +1,92 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B",
+  "load_sec": 113.04,
+  "evalplus_total_n": 542,
+  "evalplus_base_pass_count": 313,
+  "evalplus_plus_pass_count": 273,
+  "evalplus_base_pass_at_1": 0.5775,
+  "evalplus_plus_pass_at_1": 0.5037,
+  "sweet_spot_band": [
+    0.25,
+    0.55
+  ],
+  "sweet_spot_gate_passed": true,
+  "humaneval": {
+    "split": "humaneval",
+    "n": 164,
+    "gen_sec": 7.9,
+    "base_pass_count": 77,
+    "plus_pass_count": 71,
+    "base_pass_at_1": 0.4695,
+    "plus_pass_at_1": 0.4329,
+    "taxonomy": {
+      "n": 164,
+      "counts": {
+        "passed": 71,
+        "assertion_or_edge_case_fail": 93,
+        "runtime_or_timeout_error": 0,
+        "syntax_or_import_error": 0,
+        "format_or_extract_error": 0
+      },
+      "pcts": {
+        "passed": 43.29,
+        "assertion_or_edge_case_fail": 56.71,
+        "runtime_or_timeout_error": 0.0,
+        "syntax_or_import_error": 0.0,
+        "format_or_extract_error": 0.0
+      },
+      "pass_rate": 0.4329
+    }
+  },
+  "mbpp": {
+    "split": "mbpp",
+    "n": 378,
+    "gen_sec": 5.78,
+    "base_pass_count": 236,
+    "plus_pass_count": 202,
+    "base_pass_at_1": 0.6243,
+    "plus_pass_at_1": 0.5344,
+    "taxonomy": {
+      "n": 378,
+      "counts": {
+        "passed": 202,
+        "assertion_or_edge_case_fail": 176,
+        "runtime_or_timeout_error": 0,
+        "syntax_or_import_error": 0,
+        "format_or_extract_error": 0
+      },
+      "pcts": {
+        "passed": 53.44,
+        "assertion_or_edge_case_fail": 46.56,
+        "runtime_or_timeout_error": 0.0,
+        "syntax_or_import_error": 0.0,
+        "format_or_extract_error": 0.0
+      },
+      "pass_rate": 0.5344
+    }
+  },
+  "combined_taxonomy": {
+    "n": 542,
+    "counts": {
+      "passed": 273,
+      "assertion_or_edge_case_fail": 269,
+      "runtime_or_timeout_error": 0,
+      "syntax_or_import_error": 0,
+      "format_or_extract_error": 0
+    },
+    "pcts": {
+      "passed": 50.37,
+      "assertion_or_edge_case_fail": 49.63,
+      "runtime_or_timeout_error": 0.0,
+      "syntax_or_import_error": 0.0,
+      "format_or_extract_error": 0.0
+    },
+    "pass_rate": 0.5037
+  },
+  "math500_ood": {
+    "n": 200,
+    "gen_sec": 15.07,
+    "pass_count": 61,
+    "pass_at_1": 0.305
+  }
+}

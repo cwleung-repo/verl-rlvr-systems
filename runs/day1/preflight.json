@@ -1,0 +1,20 @@
+{
+  "status": "PREFLIGHT_OK",
+  "profile": "l4",
+  "gpu_name": "NVIDIA L4",
+  "sm": "sm_89",
+  "vram_gib": 22.03,
+  "free_disk_gib": 219.46,
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "ray": "2.61.0",
+    "verl": "0.10.0",
+    "vllm": "0.36.0",
+    "flash_attn": null,
+    "evalplus": "0.3.1"
+  },
+  "warnings": [
+    "`flash_attn` not installed yet (OK for Day 1 vLLM M0 eval; required for Day 5-7 verl use_remove_padding=True)."
+  ],
+  "errors": []
+}

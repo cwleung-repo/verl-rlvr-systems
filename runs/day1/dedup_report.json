@@ -1,0 +1,316 @@
+{
+  "n_train_input": 12000,
+  "n_eval_indexed": 1042,
+  "n_kept": 9849,
+  "n_dropped": 2151,
+  "drop_rate_pct": 17.93,
+  "reason_counts": {
+    "ngram_exact_overlap": 2127,
+    "ast_structure_hash": 24
+  },
+  "post_filter_leak_count": 0,
+  "zero_leakage_gate_passed": true,
+  "dropped_samples": [
+    {
+      "train_id": "Leetcode_12_I",
+      "eval_id": "Mbpp/721",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0756
+    },
+    {
+      "train_id": "Leetcode_27_I",
+      "eval_id": "Mbpp/306",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0201
+    },
+    {
+      "train_id": "Leetcode_30_I",
+      "eval_id": "HumanEval/39",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0092
+    },
+    {
+      "train_id": "Leetcode_52_I",
+      "eval_id": "Mbpp/620",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0112
+    },
+    {
+      "train_id": "Leetcode_56_I",
+      "eval_id": "Mbpp/564",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0407
+    },
+    {
+      "train_id": "Leetcode_65_I",
+      "eval_id": "Mbpp/782",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0069
+    },
+    {
+      "train_id": "Leetcode_68_I",
+      "eval_id": "Mbpp/564",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0357
+    },
+    {
+      "train_id": "Leetcode_72_I",
+      "eval_id": "Mbpp/280",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0074
+    },
+    {
+      "train_id": "Leetcode_74_I",
+      "eval_id": "Mbpp/247",
+      "reason": "ngram_exact_overlap",
+      "score": 0.006
+    },
+    {
+      "train_id": "Leetcode_78_I",
+      "eval_id": "HumanEval/76",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0053
+    },
+    {
+      "train_id": "Leetcode_87_I",
+      "eval_id": "Mbpp/306",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0084
+    },
+    {
+      "train_id": "Leetcode_110_I",
+      "eval_id": "Mbpp/247",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0059
+    },
+    {
+      "train_id": "Leetcode_116_I",
+      "eval_id": "Mbpp/620",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0093
+    },
+    {
+      "train_id": "Leetcode_133_I",
+      "eval_id": "HumanEval/122",
+      "reason": "ngram_exact_overlap",
+      "score": 0.007
+    },
+    {
+      "train_id": "Leetcode_156_I",
+      "eval_id": "Mbpp/620",
+      "reason": "ngram_exact_overlap",
+      "score": 0.007
+    },
+    {
+      "train_id": "Leetcode_157_I",
+      "eval_id": "HumanEval/109",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0065
+    },
+    {
+      "train_id": "Leetcode_169_I",
+      "eval_id": "HumanEval/146",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0068
+    },
+    {
+      "train_id": "Leetcode_173_I",
+      "eval_id": "HumanEval/109",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0155
+    },
+    {
+      "train_id": "Leetcode_183_I",
+      "eval_id": "Mbpp/752",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0132
+    },
+    {
+      "train_id": "Leetcode_205_I",
+      "eval_id": "HumanEval/128",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0127
+    },
+    {
+      "train_id": "Leetcode_207_I",
+      "eval_id": "Mbpp/564",
+      "reason": "ngram_exact_overlap",
+      "score": 0.024
+    },
+    {
+      "train_id": "Leetcode_244_I",
+      "eval_id": "HumanEval/71",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0323
+    },
+    {
+      "train_id": "Leetcode_253_I",
+      "eval_id": "HumanEval/112",
+      "reason": "ngram_exact_overlap",
+      "score": 0.01
+    },
+    {
+      "train_id": "Leetcode_267_I",
+      "eval_id": "Mbpp/592",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0258
+    },
+    {
+      "train_id": "Leetcode_284_I",
+      "eval_id": "Mbpp/721",
+      "reason": "ngram_exact_overlap",
+      "score": 0.1099
+    },
+    {
+      "train_id": "Leetcode_290_I",
+      "eval_id": "Mbpp/733",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0111
+    },
+    {
+      "train_id": "Leetcode_316_I",
+      "eval_id": "Mbpp/612",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0085
+    },
+    {
+      "train_id": "Leetcode_336_I",
+      "eval_id": "HumanEval/76",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0142
+    },
+    {
+      "train_id": "Leetcode_368_I",
+      "eval_id": "Mbpp/721",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0326
+    },
+    {
+      "train_id": "Leetcode_379_I",
+      "eval_id": "HumanEval/129",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0107
+    },
+    {
+      "train_id": "Leetcode_388_I",
+      "eval_id": "Mbpp/733",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0168
+    },
+    {
+      "train_id": "Leetcode_423_I",
+      "eval_id": "HumanEval/144",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0099
+    },
+    {
+      "train_id": "Leetcode_427_I",
+      "eval_id": "Mbpp/564",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0134
+    },
+    {
+      "train_id": "Leetcode_440_I",
+      "eval_id": "Mbpp/620",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0128
+    },
+    {
+      "train_id": "Leetcode_447_I",
+      "eval_id": "Mbpp/733",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0058
+    },
+    {
+      "train_id": "Leetcode_459_I",
+      "eval_id": "Mbpp/592",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0196
+    },
+    {
+      "train_id": "Leetcode_481_I",
+      "eval_id": "Mbpp/306",
+      "reason": "ngram_exact_overlap",
+      "score": 0.016
+    },
+    {
+      "train_id": "Leetcode_484_I",
+      "eval_id": "Mbpp/96",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0123
+    },
+    {
+      "train_id": "Leetcode_507_I",
+      "eval_id": "Mbpp/306",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0333
+    },
+    {
+      "train_id": "Leetcode_509_I",
+      "eval_id": "HumanEval/109",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0227
+    },
+    {
+      "train_id": "Leetcode_519_I",
+      "eval_id": "Mbpp/733",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0149
+    },
+    {
+      "train_id": "Leetcode_521_I",
+      "eval_id": "Mbpp/306",
+      "reason": "ngram_exact_overlap",
+      "score": 0.036
+    },
+    {
+      "train_id": "Leetcode_528_I",
+      "eval_id": "Mbpp/721",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0604
+    },
+    {
+      "train_id": "Leetcode_538_I",
+      "eval_id": "HumanEval/129",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0294
+    },
+    {
+      "train_id": "Leetcode_562_I",
+      "eval_id": "Mbpp/165",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0056
+    },
+    {
+      "train_id": "Leetcode_563_I",
+      "eval_id": "Mbpp/733",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0077
+    },
+    {
+      "train_id": "Leetcode_568_I",
+      "eval_id": "Mbpp/245",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0058
+    },
+    {
+      "train_id": "Leetcode_580_I",
+      "eval_id": "Mbpp/96",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0048
+    },
+    {
+      "train_id": "Leetcode_590_I",
+      "eval_id": "Mbpp/564",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0318
+    },
+    {
+      "train_id": "Leetcode_594_I",
+      "eval_id": "HumanEval/76",
+      "reason": "ngram_exact_overlap",
+      "score": 0.0139
+    }
+  ],
+  "source_dataset": "KodCode/KodCode-V1"
+}
