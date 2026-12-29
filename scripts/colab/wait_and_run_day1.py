@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -26,7 +27,7 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_COLAB_BIN = str(Path.home() / ".local/bin/colab")
-DEFAULT_EXPECT_EMAIL = "ha116911@gmail.com"
+DEFAULT_EXPECT_EMAIL = os.environ.get("COLAB_EXPECT_EMAIL", "")
 MARKER_PATH = REPO_ROOT / "runs" / "day1" / "day1_summary.json"
 
 

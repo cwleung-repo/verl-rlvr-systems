@@ -1,6 +1,6 @@
 """Headless Colab CLI card launcher with strict account email verification (`--expect-email`).
 
-Verifies `colab whoami` matches `--expect-email` (default: `ha116911@gmail.com`) BEFORE
+Verifies `colab whoami` matches `--expect-email` (or `COLAB_EXPECT_EMAIL` env var) BEFORE
 allocating any GPU VM, logs `colab usage` before and after, and always runs `colab stop`
 on exit. Supports `--dry-run` (zero spend).
 """
@@ -8,12 +8,13 @@ on exit. Supports `--dry-run` (zero spend).
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
 
 DEFAULT_COLAB_BIN = str(Path.home() / ".local/bin/colab")
-DEFAULT_EXPECT_EMAIL = "ha116911@gmail.com"
+DEFAULT_EXPECT_EMAIL = os.environ.get("COLAB_EXPECT_EMAIL", "")
 
 
 def build_colab_base_cmd(colab_bin: str) -> list[str]:

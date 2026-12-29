@@ -1,7 +1,7 @@
 # Pre-Registration: Verifiable-Reward RL (GRPO -> DAPO) & Ray + verl + vLLM Systems Profiling
 
 - **Status:** Pre-registered (no GPU compute run yet — Day 1–2 scaffold stage)
-- **Target Compute Account:** Google Colab Pro (`ha116911@gmail.com`, with 200-credit reserve; L4 24 GB SM 8.9 + A100 40/80 GB SM 8.0; **T4 SM 7.5 strictly forbidden**)
+- **Target Compute Account:** Google Colab Pro (L4 24 GB SM 8.9 + A100 40/80 GB SM 8.0; **T4 SM 7.5 strictly forbidden**)
 - **Primary Seed:** `seed = 42` (single-seed screen per standing rule; no seed shopping)
 
 ---
@@ -64,6 +64,6 @@ All runtime numbers below are **pre-probe estimates** and will be replaced by **
 | Day 5–7: 5-Stage Profiling (`Opt-0..4`) + Parity | A100 (40/80 GB, ~9.0 CU/hr est.) | ~2.0 h | ~18.0 CU (est.) | Not yet run |
 | Day 8–10: M2 Standard GRPO (150–200 steps) | L4 (24 GB) or A100 | ~8.0 h L4 / ~3.5 h A100 | ~15.2 CU (L4 est.) | Not yet run |
 | Day 11–12: M3 DAPO (matched budget) | L4 (24 GB) or A100 | ~7.0 h L4 / ~3.0 h A100 | ~13.3 CU (L4 est.) | Not yet run |
-| **Total Projected** | L4 + A100 | ~24 h | **~59.8 CU (est.)** | Within `ha116911@gmail.com` + 200-credit reserve |
+| **Total Projected** | L4 + A100 | ~24 h | **~59.8 CU (est.)** | Within Colab Pro compute-unit budget |
 
-*Note: Exact per-GPU CU/hr rates on `ha116911@gmail.com` will be measured via `colab usage` on the first 10-minute preflight probe.*
+*Note: Exact per-GPU CU/hr rates will be measured via `colab usage` on the first 10-minute preflight probe.*
