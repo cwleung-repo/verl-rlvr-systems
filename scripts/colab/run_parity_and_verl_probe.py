@@ -440,7 +440,12 @@ def main() -> int:
                 str(args.max_new_tokens),
             ]
             print(f"\n=== STAGE: {sub} ===", flush=True)
-            subprocess.run(cmd, check=True, env=env)
+            res = subprocess.run(cmd, env=env)
+            if res.returncode != 0:
+                if sub == "verl_probe":
+                    print(f"[WARN] verl_probe exited {res.returncode}; continuing parity audit.", flush=True)
+                    continue
+                return res.returncode
         return 0
 
     if args.stage == "verl_probe":
