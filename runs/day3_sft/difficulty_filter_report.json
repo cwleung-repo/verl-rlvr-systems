@@ -1,0 +1,26 @@
+{
+  "n_input": 3600,
+  "expected_k": 8,
+  "sweet_spot_range": [
+    1,
+    6
+  ],
+  "n_too_hard": 1631,
+  "n_too_easy": 232,
+  "n_eligible": 1737,
+  "n_selected": 1737,
+  "raw_zero_std_fraction": 0.4842,
+  "pass_count_histogram": {
+    "0": 1631,
+    "1": 508,
+    "2": 356,
+    "3": 280,
+    "4": 223,
+    "5": 193,
+    "6": 177,
+    "7": 120,
+    "8": 112
+  },
+  "gen_sec": 1038.12,
+  "verify_sec": 460.2023
+}

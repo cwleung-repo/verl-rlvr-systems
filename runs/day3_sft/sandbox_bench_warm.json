@@ -1,0 +1,13 @@
+{
+  "n_items": 256,
+  "backend": "ray",
+  "max_workers": 12,
+  "sequential_wall_sec": 22.3454,
+  "parallel_wall_sec": 4.0956,
+  "speedup_x": 5.46,
+  "latency_reduction_pct": 81.67,
+  "parallel_tasks_per_sec": 62.5,
+  "verdict_parity_exact": true,
+  "gate_max_wall_sec": 3.0,
+  "gate_passed": false
+}

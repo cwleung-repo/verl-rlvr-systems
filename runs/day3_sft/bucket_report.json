@@ -1,0 +1,8 @@
+{
+  "n_items": 1737,
+  "batch_size": 32,
+  "n_batches": 55,
+  "unbucketed_bubble_pct": 50.8,
+  "bucketed_bubble_pct": 17.02,
+  "straggler_bubble_reduction_pct": 66.5
+}

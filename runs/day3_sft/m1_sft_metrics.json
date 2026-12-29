@@ -1,0 +1,130 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "n_sft_examples": 2000,
+  "total_prompt_tokens_masked": 547716,
+  "total_assistant_tokens_trained": 215335,
+  "masked_fraction_pct": 71.78,
+  "epochs": 2,
+  "opt_steps": 250,
+  "wall_sec": 917.74,
+  "peak_vram_gib": 13.37,
+  "start_loss": 0.1828,
+  "end_loss": 0.098,
+  "loss_history": [
+    {
+      "opt_step": 1,
+      "epoch": 1,
+      "loss": 0.1828,
+      "lr": 1.67e-06
+    },
+    {
+      "opt_step": 15,
+      "epoch": 1,
+      "loss": 0.1451,
+      "lr": 1.999e-05
+    },
+    {
+      "opt_step": 30,
+      "epoch": 1,
+      "loss": 0.1489,
+      "lr": 1.972e-05
+    },
+    {
+      "opt_step": 45,
+      "epoch": 1,
+      "loss": 0.1537,
+      "lr": 1.907e-05
+    },
+    {
+      "opt_step": 60,
+      "epoch": 1,
+      "loss": 0.1157,
+      "lr": 1.806e-05
+    },
+    {
+      "opt_step": 75,
+      "epoch": 1,
+      "loss": 0.1431,
+      "lr": 1.674e-05
+    },
+    {
+      "opt_step": 90,
+      "epoch": 1,
+      "loss": 0.1516,
+      "lr": 1.515e-05
+    },
+    {
+      "opt_step": 105,
+      "epoch": 1,
+      "loss": 0.1253,
+      "lr": 1.337e-05
+    },
+    {
+      "opt_step": 120,
+      "epoch": 1,
+      "loss": 0.1192,
+      "lr": 1.145e-05
+    },
+    {
+      "opt_step": 125,
+      "epoch": 1,
+      "loss": 0.1269,
+      "lr": 1.079e-05
+    },
+    {
+      "opt_step": 135,
+      "epoch": 2,
+      "loss": 0.0782,
+      "lr": 9.47e-06
+    },
+    {
+      "opt_step": 150,
+      "epoch": 2,
+      "loss": 0.0914,
+      "lr": 7.52e-06
+    },
+    {
+      "opt_step": 165,
+      "epoch": 2,
+      "loss": 0.0752,
+      "lr": 5.66e-06
+    },
+    {
+      "opt_step": 180,
+      "epoch": 2,
+      "loss": 0.1571,
+      "lr": 3.97e-06
+    },
+    {
+      "opt_step": 195,
+      "epoch": 2,
+      "loss": 0.0621,
+      "lr": 2.52e-06
+    },
+    {
+      "opt_step": 210,
+      "epoch": 2,
+      "loss": 0.1005,
+      "lr": 1.36e-06
+    },
+    {
+      "opt_step": 225,
+      "epoch": 2,
+      "loss": 0.1143,
+      "lr": 5.4e-07
+    },
+    {
+      "opt_step": 240,
+      "epoch": 2,
+      "loss": 0.0739,
+      "lr": 9e-08
+    },
+    {
+      "opt_step": 250,
+      "epoch": 2,
+      "loss": 0.098,
+      "lr": 0.0
+    }
+  ],
+  "checkpoint_dir": "/content/drive/MyDrive/verl_rlvr_work/day3_sft/m1_sft_checkpoint"
+}

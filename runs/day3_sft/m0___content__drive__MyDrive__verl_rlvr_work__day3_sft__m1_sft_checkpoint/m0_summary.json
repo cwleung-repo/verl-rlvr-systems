@@ -1,0 +1,92 @@
+{
+  "model_id": "/content/drive/MyDrive/verl_rlvr_work/day3_sft/m1_sft_checkpoint",
+  "load_sec": 201.87,
+  "evalplus_total_n": 542,
+  "evalplus_base_pass_count": 314,
+  "evalplus_plus_pass_count": 274,
+  "evalplus_base_pass_at_1": 0.5793,
+  "evalplus_plus_pass_at_1": 0.5055,
+  "sweet_spot_band": [
+    0.25,
+    0.55
+  ],
+  "sweet_spot_gate_passed": true,
+  "humaneval": {
+    "split": "humaneval",
+    "n": 164,
+    "gen_sec": 6.42,
+    "base_pass_count": 82,
+    "plus_pass_count": 71,
+    "base_pass_at_1": 0.5,
+    "plus_pass_at_1": 0.4329,
+    "taxonomy": {
+      "n": 164,
+      "counts": {
+        "passed": 71,
+        "assertion_or_edge_case_fail": 93,
+        "runtime_or_timeout_error": 0,
+        "syntax_or_import_error": 0,
+        "format_or_extract_error": 0
+      },
+      "pcts": {
+        "passed": 43.29,
+        "assertion_or_edge_case_fail": 56.71,
+        "runtime_or_timeout_error": 0.0,
+        "syntax_or_import_error": 0.0,
+        "format_or_extract_error": 0.0
+      },
+      "pass_rate": 0.4329
+    }
+  },
+  "mbpp": {
+    "split": "mbpp",
+    "n": 378,
+    "gen_sec": 4.75,
+    "base_pass_count": 232,
+    "plus_pass_count": 203,
+    "base_pass_at_1": 0.6138,
+    "plus_pass_at_1": 0.537,
+    "taxonomy": {
+      "n": 378,
+      "counts": {
+        "passed": 203,
+        "assertion_or_edge_case_fail": 175,
+        "runtime_or_timeout_error": 0,
+        "syntax_or_import_error": 0,
+        "format_or_extract_error": 0
+      },
+      "pcts": {
+        "passed": 53.7,
+        "assertion_or_edge_case_fail": 46.3,
+        "runtime_or_timeout_error": 0.0,
+        "syntax_or_import_error": 0.0,
+        "format_or_extract_error": 0.0
+      },
+      "pass_rate": 0.537
+    }
+  },
+  "combined_taxonomy": {
+    "n": 542,
+    "counts": {
+      "passed": 274,
+      "assertion_or_edge_case_fail": 268,
+      "runtime_or_timeout_error": 0,
+      "syntax_or_import_error": 0,
+      "format_or_extract_error": 0
+    },
+    "pcts": {
+      "passed": 50.55,
+      "assertion_or_edge_case_fail": 49.45,
+      "runtime_or_timeout_error": 0.0,
+      "syntax_or_import_error": 0.0,
+      "format_or_extract_error": 0.0
+    },
+    "pass_rate": 0.5055
+  },
+  "math500_ood": {
+    "n": 200,
+    "gen_sec": 14.13,
+    "pass_count": 57,
+    "pass_at_1": 0.285
+  }
+}
