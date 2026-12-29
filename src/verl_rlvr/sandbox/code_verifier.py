@@ -189,10 +189,29 @@ def verify_python_solution(
 
     pass_sentinel = f"__VERL_RLVR_OK_{uuid.uuid4().hex}__"
     bm = benchmark.lower().strip()
+    use_pytest = False
     if bm == "humanevalplus":
         script = f"{full_code}\n\n{test_code}\n\ncheck({entry_point})\nprint({pass_sentinel!r})\n"
-    elif bm in ("mbppplus", "assert_suite", "kodcode", "acecode"):
+    elif bm in ("mbppplus", "assert_suite", "acecode"):
         script = f"{full_code}\n\n{test_code}\nprint({pass_sentinel!r})\n"
+    elif bm == "kodcode":
+        # KodCode tests use `def test_*(): ...` and often `from solution import ...`
+        if "import pytest" in test_code or "from pytest" in test_code or "@pytest" in test_code:
+            use_pytest = True
+            script = test_code
+        else:
+            script = (
+                "import inspect, sys\n"
+                "sys.path.insert(0, '.')\n"
+                f"{full_code}\n\n"
+                f"{test_code}\n\n"
+                "_test_fns = [v for k, v in list(globals().items()) if k.startswith('test_') and callable(v)]\n"
+                "if not _test_fns:\n"
+                "    raise RuntimeError('no_test_functions_found')\n"
+                "for _fn in _test_fns:\n"
+                "    _fn()\n"
+                f"print({pass_sentinel!r})\n"
+            )
     elif bm == "bigcodebench":
         script = (
             "import sys, unittest\n"
@@ -216,12 +235,32 @@ def verify_python_solution(
 
     with tempfile.TemporaryDirectory(prefix="verl_sbx_") as tmpdir:
         clean_env["TMPDIR"] = tmpdir
-        script_path = Path(tmpdir) / "solution_test.py"
-        script_path.write_text(script, encoding="utf-8")
+        # Always write solution.py so KodCode tests using `from solution import ...` resolve cleanly
+        (Path(tmpdir) / "solution.py").write_text(full_code, encoding="utf-8")
+        if use_pytest:
+            test_path = Path(tmpdir) / "test_solution.py"
+            test_path.write_text(
+                "import sys\nsys.path.insert(0, '.')\nfrom solution import *\n\n" + test_code,
+                encoding="utf-8",
+            )
+            runner_path = Path(tmpdir) / "run_pytest_guard.py"
+            runner_path.write_text(
+                "import sys, pytest\n"
+                f"rc = int(pytest.main(['-q', '--tb=short', '-o', 'cache_dir=/tmp/pytest_cache_sbx', {str(test_path)!r}]))\n"
+                "if rc == 0:\n"
+                f"    print({pass_sentinel!r})\n"
+                "sys.exit(rc)\n",
+                encoding="utf-8",
+            )
+            exec_target = runner_path
+        else:
+            script_path = Path(tmpdir) / "solution_test.py"
+            script_path.write_text(script, encoding="utf-8")
+            exec_target = script_path
 
         cpu_cap = max(2, int(timeout_sec) + 1)
         proc = subprocess.Popen(
-            [sys.executable, "-B", str(script_path)],
+            [sys.executable, "-B", str(exec_target)],
             cwd=tmpdir,
             env=clean_env,
             stdout=subprocess.PIPE,

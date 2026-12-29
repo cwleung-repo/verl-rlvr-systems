@@ -53,6 +53,30 @@ class TestSandboxAndReward(unittest.TestCase):
         )
         self.assertTrue(res.passed)
 
+    def test_kodcode_pytest_style_and_solution_import(self) -> None:
+        test_code = (
+            "from solution import find_missing\n"
+            "def test_basic():\n"
+            "    assert find_missing([0, 1, 3]) == 2\n"
+            "def test_zero():\n"
+            "    assert find_missing([1, 2]) == 0\n"
+        )
+        ok = verify_python_solution(
+            "```python\ndef find_missing(nums):\n    n = len(nums)\n    return n*(n+1)//2 - sum(nums)\n```",
+            test_code,
+            benchmark="kodcode",
+        )
+        self.assertTrue(ok.passed)
+
+        # Must actually execute test_basic/test_zero and catch wrong logic (not silently pass!)
+        bad = verify_python_solution(
+            "```python\ndef find_missing(nums):\n    return -1\n```",
+            test_code,
+            benchmark="kodcode",
+        )
+        self.assertFalse(bad.passed)
+        self.assertEqual(bad.category, "assertion_or_edge_case_fail")
+
     def test_sandbox_sequential_vs_parallel_exact_parity(self) -> None:
         items = [
             {"task_id": "ok", "completion": "```python\ndef f(x): return x+1\n```", "test_code": "assert f(1)==2"},
